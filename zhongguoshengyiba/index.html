@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国縄艺_传统文化手工技艺_东方生活美学</title>
+<meta name="description" content="中国縄艺专注传统绳结编织工艺，呈现结艺作品、匠人故事、材料工坊与体验课程，记录东方生活美学与手工温度。">
+<meta name="keywords" content="中国縄艺,绳结编织,传统手工技艺,东方生活美学,结艺文化">
+<meta property="og:title" content="中国縄艺_传统文化手工技艺_东方生活美学">
+<meta property="og:description" content="中国縄艺专注传统绳结编织工艺，呈现结艺作品、匠人故事、材料工坊与体验课程，记录东方生活美学与手工温度。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="canonical" href="https://www.zguoshengyi.example/">
+<style>
+:root{
+  --ink:#1d2b2f;
+  --ink-soft:#3d5159;
+  --brand:#0f6b6b;
+  --brand-deep:#0a4c4c;
+  --accent:#c2703d;
+  --accent-soft:#f0d9c6;
+  --paper:#f4f7f5;
+  --line:#d9e3df;
+  --muted:#6b7f85;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,50,54,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,1rem,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0 0 .6em;line-height:1.3;font-weight:700}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+h3{font-size:clamp(1.08rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;
+  color:var(--brand);text-transform:uppercase;margin-bottom:.6em;font-weight:700;
+}
+.section{padding:clamp(48px,7vw,88px) 0}
+.section:nth-of-type(even){background:#eef4f1}
+.lead{color:var(--ink-soft);max-width:62ch}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,247,245,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.04em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .knot{
+  width:26px;height:26px;border-radius:50%;
+  background:conic-gradient(from 30deg,var(--brand),var(--accent),var(--brand));
+  box-shadow:inset 0 0 0 5px var(--paper);
+  flex:none;
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  font-size:.94rem;color:var(--ink-soft);padding:.35rem 0;position:relative;transition:color .2s;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--accent);transition:right .25s ease;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-deep)}
+.nav a:hover::after,.nav a:focus-visible::after{right:0}
+.menu-toggle{
+  display:none;margin-left:auto;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.menu-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+@media (max-width:820px){
+  .menu-toggle{display:block}
+  .nav{flex-basis:100%;margin-left:0;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:0;border-top:1px solid var(--line);margin-top:.6rem}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav a{display:block;padding:.8rem .4rem}
+}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0a4c4c 0%,#0f6b6b 45%,#2f8b78 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle at 78% 22%,rgba(240,217,198,.28),transparent 45%),
+                   repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;
+  align-items:center;padding:clamp(48px,8vw,96px) 0;
+}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);letter-spacing:.02em}
+.hero p{color:#dff0ec;max-width:56ch}
+.hero .eyebrow{color:var(--accent-soft)}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(194,112,61,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#a95c2d}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28);
+  background:#0f6b6b;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+}
+
+/* stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);margin-top:-3.4rem;position:relative;z-index:2;
+}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--brand-deep)}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media (max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.8rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:1.8rem}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 18px 38px rgba(15,50,54,.14);border-color:#bfd6cf}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;color:var(--brand-deep)}
+.card-body p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.tag{
+  display:inline-block;font-size:.75rem;padding:.15rem .6rem;border-radius:999px;
+  background:#e4f1ec;color:var(--brand-deep);align-self:flex-start;font-weight:600;
+}
+.meta-row{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.6rem;font-size:.82rem;color:var(--muted)}
+
+/* filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-soft);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.search-wrap{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+.search-wrap input{
+  flex:1;min-width:200px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.95rem;background:var(--white);color:var(--ink);
+}
+.search-wrap input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.search-hint{font-size:.85rem;color:var(--muted);margin-top:.5rem;min-height:1.3em}
+.no-result{display:none;padding:1.4rem;text-align:center;color:var(--muted);background:var(--white);border:1px dashed var(--line);border-radius:var(--radius);margin-top:1.2rem}
+
+/* like */
+.icon-btn{
+  border:1px solid var(--line);background:var(--white);border-radius:999px;padding:.3rem .8rem;
+  font-size:.82rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;
+  transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn.liked{background:#fdf1e8;border-color:var(--accent);color:#a95c2d;font-weight:700}
+.icon-btn.saved{background:#e6f3ef;border-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.icon-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* steps timeline */
+.timeline{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:1rem}
+.timeline li{
+  background:var(--white);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow);
+}
+.timeline strong{color:var(--brand-deep);display:block;margin-bottom:.2em}
+.timeline span{font-size:.92rem;color:var(--ink-soft)}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;margin-top:1.6rem}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:600;color:var(--brand-deep);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .plus{color:var(--accent);font-size:1.3rem;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:.94rem;color:var(--ink-soft)}
+.faq-a div{padding:0 1.2rem 1rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* about strip */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about-figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:5/4;object-fit:cover}
+.checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.checklist li{padding-left:1.7rem;position:relative;font-size:.95rem;color:var(--ink-soft)}
+.checklist li::before{
+  content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;
+  background:var(--accent);
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 22px rgba(15,107,107,.35);opacity:0;transform:translateY(12px);
+  transition:all .3s ease;z-index:150;
+}
+.to-top.show{opacity:1;transform:translateY(0)}
+.to-top:hover{background:var(--brand-deep)}
+
+/* footer */
+.site-footer{background:#123033;color:#c9dcd6;padding:56px 0 24px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer p{font-size:.9rem;color:#a9c4bd}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+.footer-links a{color:#c9dcd6;transition:color .2s}
+.footer-links a:hover,.footer-links a:focus-visible{color:#f0d9c6}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;font-size:.83rem;color:#8fafa8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-bottom a{color:#bcd6cf}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="中国縄艺首页">
+      <span class="knot" aria-hidden="true"></span>中国縄艺
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#craft">技艺脉络</a></li>
+        <li><a href="#works">结艺作品</a></li>
+        <li><a href="#materials">材料工坊</a></li>
+        <li><a href="#courses">体验课程</a></li>
+        <li><a href="#stories">匠人故事</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Shengyi · Knot & Thread</span>
+        <h1 id="heroTitle">中国縄艺，把一根线编成可以触摸的东方生活</h1>
+        <p>从古老的记事之结到今日随身佩戴的腕间小物，中国縄艺以手工编织为核心，整理绳结的形制、材料与配色方法，让传统手工技艺重新走进日常。我们相信，结的松紧之间有分寸，线的走向之间有秩序，而这些正是东方生活美学最朴素的样子。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#works">浏览结艺作品</a>
+          <a class="btn btn-ghost" href="#courses">预约线下体验</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=1200&q=80" alt="中国縄艺手工编织绳结作品与线材工具的近景展示">
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" aria-label="中国縄艺品牌数据">
+      <div class="stat"><b>18</b><span>年编织实践</span></div>
+      <div class="stat"><b>240+</b><span>已整理绳结形制</span></div>
+      <div class="stat"><b>36</b><span>合作匠人与工坊</span></div>
+      <div class="stat"><b>12,000+</b><span>线下体验学员</span></div>
+    </div>
+  </div>
+
+  <!-- Craft -->
+  <section class="section" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <span class="eyebrow">Craft Lineage</span>
+      <h2 id="craftTitle">技艺脉络：中国縄艺的三重底色</h2>
+      <p class="lead">中国縄艺并不是单一技法，而是由记事、装饰与实用三条线索交织而成的体系。它的材料从麻、藤、丝线到棉绳，形制从平结、盘长到各类吉祥结，背后对应的是一整套关于手感、结构与寓意的经验。</p>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1528822855841-e8bf3134cdc9?auto=format&fit=crop&w=900&q=80" alt="中国縄艺传统绳结记事技艺的历史纹样特写">
+          <div class="card-body">
+            <span class="tag">记事之结</span>
+            <h3>从结绳记事说起</h3>
+            <p>在没有文字的年代，绳结承担了记录数量、提示事件的职责。中国縄艺把这一段古老记忆转化为可学习的结构训练，帮助初学者理解一根线的秩序感。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1594224457860-23bdb45f8e6d?auto=format&fit=crop&w=900&q=80" alt="中国縄艺吉祥结形制与配色搭配的手工编织细节">
+          <div class="card-body">
+            <span class="tag">吉祥形制</span>
+            <h3>形状里的祝福语义</h3>
+            <p>盘长、同心、平安结等形制在民间广泛流传。中国縄艺按照形制归类讲解，让每一件作品都能说清自己的结构逻辑和文化来源。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80" alt="中国縄艺日常生活实用绳艺挂件与包饰的应用场景">
+          <div class="card-body">
+            <span class="tag">日常之用</span>
+            <h3>从装饰走向实用</h3>
+            <p>包饰、挂绳、书签、门帘坠，结艺正在以更轻的方式进入日常生活。中国縄艺强调耐用与美观并重，让手工技艺真正被使用起来。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section class="section" id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <span class="eyebrow">Works & Gallery</span>
+      <h2 id="worksTitle">结艺作品：按题材与配色筛选</h2>
+      <p class="lead">下面收录了中国縄艺近期完成的部分结艺作品。你可以按类别筛选，也可以直接搜索关键词，快速找到心仪的形制与配色方向。</p>
+
+      <div class="filter-bar" role="group" aria-label="作品类别筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="wear" type="button">随身佩戴</button>
+        <button class="chip" data-filter="home" type="button">家居装饰</button>
+        <button class="chip" data-filter="gift" type="button">礼赠定制</button>
+        <button class="chip" data-filter="study" type="button">入门练习</button>
+      </div>
+
+      <div class="search-wrap">
+        <label for="workSearch" class="visually-hidden" style="position:absolute;left:-9999px">搜索结艺作品</label>
+        <input id="workSearch" type="search" placeholder="搜索作品名称、材料或配色，例如：盘长结、麻绳、青绿">
+        <button class="btn btn-primary" type="button" id="searchBtn">搜索</button>
+      </div>
+      <p class="search-hint" id="searchHint" aria-live="polite">当前显示全部 8 件作品。</p>
+
+      <div class="grid-3" id="workGrid">
+        <article class="card" data-cat="wear" data-keywords="盘长结 麻绳 青绿 腕饰 随身佩戴">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80" alt="中国縄艺青绿色麻绳盘长结腕饰作品">
+          <div class="card-body">
+            <span class="tag">随身佩戴</span>
+            <h3>青绿麻绳盘长结腕饰</h3>
+            <p>以本色麻绳为骨，青绿丝线收边，盘长结反复回环，适合作为日常佩戴的第一件结艺入门作品。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞青绿麻绳盘长结腕饰">♥ 赞 <span>128</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏青绿麻绳盘长结腕饰">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="home" data-keywords="平安结 棉绳 素色 挂饰 家居装饰">
+          <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80" alt="中国縄艺素色棉绳平安结家居挂饰作品">
+          <div class="card-body">
+            <span class="tag">家居装饰</span>
+            <h3>素色棉绳平安挂饰</h3>
+            <p>粗细均匀的棉绳搭配哑光木珠，平安结经纬分明，挂在玄关或门后，安静而不喧哗。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞素色棉绳平安挂饰">♥ 赞 <span>96</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏素色棉绳平安挂饰">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift" data-keywords="同心结 丝线 朱红 礼赠定制">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80" alt="中国縄艺朱红色丝线同心结礼赠定制作品">
+          <div class="card-body">
+            <span class="tag">礼赠定制</span>
+            <h3>朱红丝线同心结礼盒</h3>
+            <p>朱红丝线细密紧实，同心结构适合纪念日与节令礼赠，可加刻姓名简签，附手写卡片。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞朱红丝线同心结礼盒">♥ 赞 <span>214</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏朱红丝线同心结礼盒">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-keywords="平结 练习 棉线 入门 基础">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=80" alt="中国縄艺平结基础练习用的棉线与编织板">
+          <div class="card-body">
+            <span class="tag">入门练习</span>
+            <h3>平结基础练习套装</h3>
+            <p>三色棉线、木质固定板与图解卡，中国縄艺入门课程的标准配置，专注打牢松紧与走向的手感。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞平结基础练习套装">♥ 赞 <span>73</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏平结基础练习套装">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="home" data-keywords="藤编 绳艺 灯罩 家居装饰 暖光">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" alt="中国縄艺藤绳编织灯罩在家居空间的装饰效果">
+          <div class="card-body">
+            <span class="tag">家居装饰</span>
+            <h3>藤绳编织灯罩</h3>
+            <p>以藤绳为筋、麻绳缠绕成网，光线透过缝隙形成细碎光斑，是中国縄艺近年来受关注的家居作品。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞藤绳编织灯罩">♥ 赞 <span>181</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏藤绳编织灯罩">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="wear" data-keywords="如意结 挂绳 藏青 手机 佩戴">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80" alt="中国縄艺藏青色丝线如意结手机挂绳">
+          <div class="card-body">
+            <span class="tag">随身佩戴</span>
+            <h3>藏青如意结手机挂绳</h3>
+            <p>藏青配色克制耐看，如意结头承力扎实，挂绳长度可按身高与习惯调整，日常通勤很实用。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞藏青如意结手机挂绳">♥ 赞 <span>142</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏藏青如意结手机挂绳">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift" data-keywords="书签 绳艺 定制 礼赠 铜铃">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80" alt="中国縄艺绳艺书签搭配铜铃的礼赠定制成品">
+          <div class="card-body">
+            <span class="tag">礼赠定制</span>
+            <h3>绳艺书签与铜铃</h3>
+            <p>细绳穿引书签，末端系小铜铃，翻页时轻响一声。适合读书会、艺文活动等场合做伴手礼。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞绳艺书签与铜铃">♥ 赞 <span>88</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏绳艺书签与铜铃">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="study" data-keywords="绕线 编织 练习 配色 入门">
+          <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?auto=format&fit=crop&w=900&q=80" alt="中国縄艺绕线编织与配色练习用线材">
+          <div class="card-body">
+            <span class="tag">入门练习</span>
+            <h3>绕线与配色练习卡</h3>
+            <p>四组配色方案对应四种绕线密度，练习者可以在同一根绳上对比效果，快速建立配色判断力。</p>
+            <div class="meta-row">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞绕线与配色练习卡">♥ 赞 <span>65</span></button>
+              <button class="icon-btn save-btn" type="button" aria-label="收藏绕线与配色练习卡">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">没有找到匹配的结艺作品，试试更换关键词或切换类别。</div>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section class="section" id="materials" aria-labelledby="materialsTitle">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">Materials & Tools</span>
+        <h2 id="materialsTitle">材料工坊：线材决定手感，工具决定效率</h2>
+        <p class="lead">中国縄艺在选材上坚持两个原则：一是材料要经得住反复摩擦，二是材料要能被手记住。麻、棉、丝、藤各有脾性，选错了线，再好的形制也难成立。</p>
+        <ul class="checklist">
+          <li><strong>麻绳</strong>：纤维粗、挺度好，适合入门练习与需要骨架感的作品。</li>
+          <li><strong>棉线</strong>：手感柔软、上色稳定，适合贴身佩戴与家居软装。</li>
+          <li><strong>丝线</strong>：光泽细腻但易滑，需要更稳定的张力控制，适合精细小件。</li>
+          <li><strong>藤条</strong>：可弯可编，适合立体结构与器型类作品。</li>
+          <li><strong>常用工具</strong>：固定板、镊子、剪刀、量尺与收尾火机，缺一不可。</li>
+        </ul>
+      </div>
+      <figure class="about-figure">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1000&q=80" alt="中国縄艺材料工坊中的绳线、剪刀与固定板等工具摆放">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section" id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <span class="eyebrow">How It Works</span>
+      <h2 id="stepsTitle">一件结艺作品的完成过程</h2>
+      <p class="lead">从图纸到成品，中国縄艺把一次完整的创作拆成五步，每一步都可以单独练习，也可以连续完成。</p>
+      <ol class="timeline">
+        <li><strong>第一步：定形制</strong><span>先确认作品要表达的结构，是回环、是缠绕还是对称，形制决定后续所有用线长度。</span></li>
+        <li><strong>第二步：选线材</strong><span>根据佩戴或悬挂的用途选择材料，控制线的粗细与颜色数量，避免同色过大面积堆叠。</span></li>
+        <li><strong>第三步：留张力</strong><span>打结的松紧直接影响成品是否整齐，中国縄艺用“同一手指、同一力度”的方法帮助初学者稳定手感。</span></li>
+        <li><strong>第四步：收尾与固定</strong><span>线头处理是作品耐用的关键，缠线、藏线或烧固定点，都需要在放大镜下反复确认。</span></li>
+        <li><strong>第五步：整理与记录</strong><span>成品整理后拍照、记录用线与用时，形成个人可复用的作品档案。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="section" id="courses" aria-labelledby="coursesTitle">
+    <div class="wrap">
+      <span class="eyebrow">Workshops</span>
+      <h2 id="coursesTitle">体验课程：从两小时到一整季</h2>
+      <p class="lead">中国縄艺的课程按时间和难度分层，既欢迎零基础的手指，也为想深入系统学习的爱好者准备了进阶内容。</p>
+      <div class="grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="中国縄艺零基础体验课的学员围坐学习结艺">
+          <div class="card-body">
+            <span class="tag">两小时体验</span>
+            <h3>零基础平结体验课</h3>
+            <p>课程从认识材料开始，学习最基础的平结与收尾，两小时完成一件可带走的小挂件。适合初次接触中国縄艺的朋友，全程提供材料与工具。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80" alt="中国縄艺进阶课程中导师指导盘长结编织">
+          <div class="card-body">
+            <span class="tag">进阶系统</span>
+            <h3>盘长结与配色专修</h3>
+            <p>以盘长结为核心，系统讲练线的走向、张力控制与配色比例。每节课都有独立作业与点评，适合已完成至少三件作品的学员报名。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80" alt="中国縄艺工坊亲子结艺活动现场">
+          <div class="card-body">
+            <span class="tag">亲子与团体</span>
+            <h3>结艺工坊·团体预约</h3>
+            <p>面向学校、社区与企业开放团体场次，人数 8 至 24 人，可定制主题作品与材料包。中国縄艺提供导师、场地与全部耗材，活动结束后赠送作品档案卡。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="中国縄艺线上课程学员用手机查看编织图解">
+          <div class="card-body">
+            <span class="tag">线上陪练</span>
+            <h3>线上陪练与作品点评</h3>
+            <p>每周一次线上答疑，提交作品照片即可获得导师针对性的结构点评。适合时间不固定、希望按自己节奏推进学习计划的手工艺爱好者。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="section" id="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <span class="eyebrow">Maker Stories</span>
+      <h2 id="storiesTitle">匠人故事：结艺有传承，也有新的解法</h2>
+      <p class="lead">在中国縄艺的合作工坊里，有人做了三十年绳结，也有人刚入行不久。他们的共同点，是愿意为一件小物反复拆解、重来。</p>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="中国縄艺合作匠人在工作台前整理麻绳">
+          <div class="card-body">
+            <h3>老周 · 三十年的手上功夫</h3>
+            <p>老周习惯把绳结叫“活结”，他说结不光是编出来的，还是用手指记住的。目前他负责中国縄艺传统形制的梳理与校对，把口口相传的做法变成可以复制的图解。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="中国縄艺年轻编织师在工作室内设计配色方案">
+          <div class="card-body">
+            <h3>晓禾 · 让配色更当代</h3>
+            <p>晓禾从平面设计转行做编织，她更在意作品在衣服和空间里的整体感受。她为中国縄艺设计了青绿、藏青、赭石三组基础配色，让传统结艺更贴合当下的穿着习惯。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80" alt="中国縄艺课程导师在课堂上示范收尾方法">
+          <div class="card-body">
+            <h3>阿青 · 把技法讲清楚的人</h3>
+            <p>阿青是中国縄艺体验课程的主讲导师，她擅长把复杂结构拆成几个动作口令，让第一次拿绳的人也能听懂。她说，好的教学不是炫技，而是让学员敢于拆开重来。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faqTitle">关于中国縄艺的常见问答</h2>
+      <p class="lead">这里整理了新朋友最常提问的几个问题，如果仍有疑问，欢迎通过页脚方式与我们联系。</p>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">零基础真的能一次课程完成作品吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>可以。体验课选择的形制以平结与简单收尾为主，导师会先示范再逐步放手，绝大多数参与者在两小时内都能带走一件完整的小挂件。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">做好的结艺作品日常怎么保养？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>避免长时间浸泡与暴晒，佩戴后若有汗渍，用干布轻按即可。丝线类作品建议单独存放，防止勾丝；麻绳与棉绳作品可使用软毛刷轻扫除尘。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">线上课程和线下工作坊有区别吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>线下工作坊的优势是导师即时纠正手势与张力，材料现场提供；线上陪练更适合时间灵活的学习者，需要通过作品照片获得点评，进度可以自行安排。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">中国縄艺接不接受团体或品牌定制？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>接受。团体场次不少于 8 人，可定制形制、配色与附卡文案；品牌联名类定制需提前确认工期与打样方式，建议预留至少三周时间。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">儿童可以参加结艺课程吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><div>亲子场次建议 8 岁以上儿童在家长陪同下参加，使用钝头工具与较粗线材；重点不在完成度，而在让孩子体验穿绕与打结的过程。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>中国縄艺</h3>
+        <p>以传统绳结编织工艺为核心，连接材料、技艺与日常使用，记录东方生活美学中关于手的分寸与线的秩序。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-links">
+          <li><a href="#craft">技艺脉络</a></li>
+          <li><a href="#works">结艺作品</a></li>
+          <li><a href="#materials">材料工坊</a></li>
+          <li><a href="#courses">体验课程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习与交流</h3>
+        <ul class="footer-links">
+          <li><a href="#steps">完成过程</a></li>
+          <li><a href="#stories">匠人故事</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#works">作品筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li>邮箱：hello@zguoshengyi.example</li>
+          <li>工作时间：周二至周日 10:00–18:00</li>
+          <li>团体预约请提前一周留言</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 中国縄艺 · 传统手工技艺与结艺文化传播</span>
+      <span><a href="#top">返回页面顶部</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"中国縄艺",
+  "alternateName":"中国縄艺·传统结艺工坊",
+  "url":"https://www.zguoshengyi.example/",
+  "description":"中国縄艺专注传统绳结编织工艺，呈现结艺作品、匠人故事、材料工坊与体验课程，记录东方生活美学与手工温度。",
+  "foundingDate":"2008",
+  "knowsAbout":["中国縄艺","绳结编织","传统手工技艺","东方生活美学","结艺文化"],
+  "email":"hello@zguoshengyi.example"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"中国縄艺",
+  "url":"https://www.zguoshengyi.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.zguoshengyi.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 820){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .card'));
+  var searchInput = document.getElementById('workSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var searchHint = document.getElementById('searchHint');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var catOk = (currentFilter === 'all') || (cat === currentFilter);
+      var qOk = (!q) || kw.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+    searchHint.textContent = q
+      ? '搜索“' + searchInput.value.trim() + '”，共找到 ' + visible + ' 件作品。'
+      : '当前显示 ' + visible + ' 件作品。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选结艺作品');
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞与收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('span');
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? (n + 1) : (n - 1);
+      if(liked) showToast('感谢点赞，已为你记录这件结艺作品');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏这件结艺作品' : '已取消收藏');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

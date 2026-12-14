@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尤尤影视_尤尤影视官网_在线影视播放平台</title>
+<meta name="description" content="尤尤影视官方网站，提供尤尤影视在线影视播放、高清剧集片单、观影指南与会员资讯，界面清爽，多端流畅访问。">
+<meta name="keywords" content="尤尤影视,尤尤影视官网,在线影视播放平台,尤尤影视剧集">
+<meta property="og:title" content="尤尤影视_尤尤影视官网_在线影视播放平台">
+<meta property="og:description" content="尤尤影视官方网站，提供尤尤影视在线影视播放、高清剧集片单、观影指南与会员资讯。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#3b2f8f;
+  --brand-2:#5a4bd6;
+  --brand-soft:#ece8ff;
+  --accent:#ff7a45;
+  --ink:#1c1b29;
+  --ink-2:#4a4860;
+  --line:#e3e1ef;
+  --bg:#f7f6fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(35,28,90,.10);
+  --max:1180px;
+  --fs:clamp(15px,.6vw + 13px,17px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:var(--fs)/1.75 "PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+.wrap{width:min(100% - 2.2rem,var(--max));margin-inline:auto}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,2.2vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.4vw,1.22rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(247,246,252,.86);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{font-size:1.28rem;font-weight:800;letter-spacing:.02em;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main a{padding:.45rem .75rem;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:.95rem}
+nav.main a:hover,nav.main a.active{background:var(--brand-soft);color:var(--brand)}
+.toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;font-weight:700;cursor:pointer
+}
+@media (max-width:768px){
+  .toggle{display:block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    padding:.5rem 1.1rem 1rem;display:none;box-shadow:var(--shadow)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.1rem}
+  nav.main a{display:block;padding:.7rem .6rem}
+}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#2a2166 0%,#3b2f8f 45%,#6a4bd6 100%)}
+.hero::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 20%,rgba(255,122,69,.42),transparent 55%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:3.6rem 0 4rem}
+.hero h1{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:800;letter-spacing:.01em;margin-bottom:.6rem}
+.hero p{color:rgba(255,255,255,.86);font-size:clamp(.95rem,1.2vw,1.05rem);max-width:44ch}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.06em;margin-bottom:1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(255,122,69,.35)}
+.btn-primary:hover{transform:translateY(-2px);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.26);color:#fff}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-stats small{color:rgba(255,255,255,.78);font-size:.82rem}
+.hero-art{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(12,8,45,.45);transform:rotate(1.2deg)}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:2.4rem 0 3rem}
+  .hero-art{display:none}
+}
+
+/* sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:62ch;margin-bottom:1.9rem}
+.sec-head .eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.35rem;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9c2ee}
+.card h3{margin-bottom:.35rem}
+.card p:last-child{margin-bottom:0}
+.icon{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-weight:800;margin-bottom:.85rem}
+
+/* filter + list */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.4rem 1rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;cursor:pointer;transition:.18s}
+.tag:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{flex:1 1 220px;display:flex;gap:.4rem}
+.search input{flex:1;padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:#fff;color:var(--ink)}
+.search input::placeholder{color:#9a97b0}
+.search .btn{padding:.55rem 1.1rem;background:var(--brand);color:#fff;font-size:.9rem}
+
+.shows{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.show{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease}
+.show:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.show figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:#ded9f7}
+.show figure img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.show:hover figure img{transform:scale(1.06)}
+.show .body{padding:.95rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.show .meta{font-size:.8rem;color:#7a7790;display:flex;gap:.5rem;flex-wrap:wrap}
+.show h3{font-size:1.02rem;margin:0}
+.show p{font-size:.88rem;margin:0}
+.show .acts{display:flex;gap:.5rem;margin-top:auto;padding-top:.7rem}
+.act{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .75rem;font-size:.8rem;font-weight:700;
+  color:var(--ink-2);cursor:pointer;transition:.18s}
+.act:hover{border-color:var(--accent);color:var(--accent)}
+.act.on{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+.empty{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:#7a7790;border:1px dashed var(--line);border-radius:var(--radius)}
+.counter{font-size:.88rem;color:#7a7790;margin-bottom:.8rem}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:.9rem;right:1.1rem;
+  font-size:1.7rem;font-weight:800;color:var(--brand-soft)}
+
+/* faq */
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;padding:.2rem 1.1rem}
+details.faq summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--brand-2);font-size:1.25rem;line-height:1;transition:transform .2s}
+details.faq[open] summary::after{content:"–"}
+details.faq p{padding-bottom:.9rem;margin:0;font-size:.93rem}
+
+/* comment */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.comment-box textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+  font:inherit;font-size:.92rem;resize:vertical;color:var(--ink)}
+.inline-btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.5rem 1.2rem;font-weight:700;cursor:pointer;font-size:.9rem}
+.inline-btn:hover{background:var(--brand-2)}
+.comment-list{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.8rem}
+.comment-list li{border-left:3px solid var(--brand-soft);padding:.2rem 0 .2rem .9rem;font-size:.92rem;color:var(--ink-2)}
+.comment-list li b{color:var(--ink)}
+
+/* footer */
+footer.site{background:#221c4d;color:rgba(255,255,255,.78);padding:2.6rem 0 1.4rem;margin-top:1rem}
+footer.site h3{color:#fff;font-size:1rem}
+.foot-grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.foot-grid a{color:rgba(255,255,255,.78)}
+.foot-grid a:hover{color:#fff}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.9rem;line-height:2}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* floating */
+.top-btn{position:fixed;right:1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;border:0;background:var(--brand);
+  color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.top-btn.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:#221c4d;color:#fff;
+  padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top">尤尤影视<span class="dot" aria-hidden="true"></span></a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">平台亮点</a></li>
+        <li><a href="#library">影库片单</a></li>
+        <li><a href="#experience">观影体验</a></li>
+        <li><a href="#howto">使用指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#community">观众声音</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">尤尤影视 · 官方首页</span>
+        <h1>尤尤影视：把高清好剧，放进每一次日常</h1>
+        <p>尤尤影视是一款面向中文观众的影视播放平台。我们从剧集整理、画质选择到播放进度记忆，围绕“随时打开、接着就看”的日常需求打磨细节，让追剧这件事变得轻松而专注。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#library">浏览影库片单</a>
+          <a class="btn btn-ghost" href="#howto">查看观影指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,000+</b><small>整理入库的影视条目</small></div>
+          <div><b>4K / HDR</b><small>多档画质自适应播放</small></div>
+          <div><b>32 个</b><small>细分题材分类频道</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="影院座椅与银幕光影，呈现尤尤影视的沉浸式观影氛围" width="900" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Platform Highlights</span>
+        <h2>尤尤影视做对了哪些小事</h2>
+        <p>在线影视播放平台之间的差距，往往藏在打开到播放之间的那几秒。尤尤影视在片源组织、加载节奏和界面层级上做了持续优化，让找片、看片和续看都更省心。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">片</div>
+          <h3>精细分类的剧集片单</h3>
+          <p>剧情、悬疑、都市、年代、纪录、动画等 32 个频道持续维护，每个片单都附带题材标签与时长信息，方便你在短时间内定位想看的类型。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">画</div>
+          <h3>自适应画质调节</h3>
+          <p>根据当前网络状况在标清、高清、超清与 4K 之间平滑切换，弱网环境下优先保证连续播放，强网环境下自动释放更高分辨率与色彩细节。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">续</div>
+          <h3>跨端进度与片单同步</h3>
+          <p>手机、平板与网页端共用同一个账号体系，播放进度、收藏片单与观看记录即时同步，换设备继续看时不必重新找回上次的位置。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">净</div>
+          <h3>克制的界面层级</h3>
+          <p>首页只保留必要的入口与信息密度，减少弹窗与遮挡，让画面本身成为视觉重心；夜间模式下使用低亮度中性配色，长时间观看更舒适。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">检</div>
+          <h3>条目信息持续校对</h3>
+          <p>每部作品都维护导演、主演、年份、集数、地区与简介等字段，编辑团队定期校正错漏信息，帮助观众在开播前就了解作品全貌。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">护</div>
+          <h3>青少年与长辈友好</h3>
+          <p>提供大字模式、简洁导航与内容分级提示，家长可对不同频道设置访问限制，让家庭成员在同一个平台上各取所需。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Library</span>
+        <h2>尤尤影视影库片单</h2>
+        <p>下面展示的是本周期重点整理的片单条目，可按题材标签筛选，也可直接输入关键词快速定位。点击卡片上的“赞”与“收藏”，可以即时看到状态变化。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tags" role="group" aria-label="按题材筛选">
+          <button class="tag" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="悬疑" aria-pressed="false">悬疑</button>
+          <button class="tag" data-tag="都市" aria-pressed="false">都市</button>
+          <button class="tag" data-tag="年代" aria-pressed="false">年代</button>
+          <button class="tag" data-tag="纪录" aria-pressed="false">纪录</button>
+          <button class="tag" data-tag="动画" aria-pressed="false">动画</button>
+        </div>
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="输入片名或题材，如“长夜”" aria-label="搜索片单">
+          <button class="btn" type="submit">搜索</button>
+        </form>
+      </div>
+
+      <p class="counter" id="counter" aria-live="polite">共 8 个条目</p>
+
+      <div class="shows" id="shows">
+        <article class="show" data-tag="悬疑" data-name="长夜回声 悬疑 刑侦">
+          <figure><img src="https://images.unsplash.com/photo-1518676598715-229c125dafc8?auto=format&fit=crop&w=600&q=70" alt="长夜回声剧集中的雨夜街景，冷色调灯光营造悬疑氛围" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>悬疑</span><span>2025</span><span>24 集</span></div>
+            <h3>长夜回声</h3>
+            <p>一桩陈年旧案牵出小城的沉默链条，刑侦队在有限线索中反复求证，节奏沉稳、铺陈细密。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>128</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="都市" data-name="三十七楼的灯 都市 职场">
+          <figure><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=600&q=70" alt="三十七楼的灯剧集中的城市夜景高楼灯光，表现都市职场题材" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>都市</span><span>2025</span><span>32 集</span></div>
+            <h3>三十七楼的灯</h3>
+            <p>几位普通职员在同一栋写字楼里经历升迁、分歧与和解，把职场压力与生活选择讲得克制真实。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>96</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="年代" data-name="老渡口来信 年代 家庭">
+          <figure><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=70" alt="老渡口来信剧集中的河岸渡口风景，呈现年代家庭剧质感" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>年代</span><span>2024</span><span>40 集</span></div>
+            <h3>老渡口来信</h3>
+            <p>跨越三十年的家书往来，记录一条河两岸的变迁。人物关系耐心铺展，适合与家人一起慢慢看。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>154</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="纪录" data-name="山脉的呼吸 纪录 自然">
+          <figure><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=70" alt="山脉的呼吸纪录片中的高山云雾景象，展现自然纪录片画面" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>纪录</span><span>2025</span><span>6 集</span></div>
+            <h3>山脉的呼吸</h3>
+            <p>四季跟拍高原山脉的生态变化，镜头安静、解说平实，适合在周末午后用大屏细细观看。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>73</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="动画" data-name="云上邮局 动画 治愈">
+          <figure><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=70" alt="云上邮局动画剧集概念画面，云海与暖色光线表现治愈风格" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>动画</span><span>2025</span><span>16 集</span></div>
+            <h3>云上邮局</h3>
+            <p>架空世界的少年邮差穿行于云层之间，把一封封未寄出的心意向地面递送，画风明快。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>111</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="悬疑" data-name="第七号证词 悬疑 律政">
+          <figure><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=600&q=70" alt="第七号证词剧集中的案卷与灯光，表现律政悬疑题材" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>悬疑</span><span>2024</span><span>28 集</span></div>
+            <h3>第七号证词</h3>
+            <p>一场看似清晰的庭审，因一份编号为七的证词出现松动。剧本多线并进，反转埋得克制。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>88</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="都市" data-name="早班地铁 都市 生活">
+          <figure><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=70" alt="早班地铁剧集中的城市清晨街区，反映都市生活题材" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>都市</span><span>2025</span><span>20 集</span></div>
+            <h3>早班地铁</h3>
+            <p>以同一趟早班车串联四组陌生人，每集一个视角，把普通人的清晨讲得有温度、有细节。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>64</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show" data-tag="纪录" data-name="手艺人的一天 纪录 人文">
+          <figure><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=70" alt="手艺人的一天纪录片中的工作台与工具，呈现人文纪录题材" loading="lazy" width="600" height="375"></figure>
+          <div class="body">
+            <div class="meta"><span>纪录</span><span>2024</span><span>10 集</span></div>
+            <h3>手艺人的一天</h3>
+            <p>跟随十位手艺人从清晨开工到收工，记录材料、工具与耐心如何共同完成一件作品。</p>
+            <div class="acts">
+              <button class="act like" aria-pressed="false">👍 赞 <b>52</b></button>
+              <button class="act fav" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="empty" hidden>没有匹配的条目，换一个关键词或清空筛选试试。</div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="sec-head" style="margin-bottom:1.2rem">
+            <span class="eyebrow">Viewing Experience</span>
+            <h2>从打开到看完，尤尤影视在意每一处衔接</h2>
+          </div>
+          <p>播放前的等待、加载中的黑屏、选集时的反复跳转，这些细节决定了一次观影是否顺畅。尤尤影视把首帧加载作为核心指标持续优化，同时对播放器按钮的层级做了简化：只保留播放、选集、倍速与画质四个主要入口，其余功能收进更多菜单。</p>
+          <p>在选集逻辑上，平台会根据你上一次停下的位置自动定位到当前集，并在剧集列表中标出已看进度；对于更新的连载剧集，新集上线后会在片单条目上给出一枚轻量提示，不打断正在观看的内容。</p>
+          <p>画面之外，字幕与音轨也是体验的一部分。尤尤影视支持多语言字幕切换与文件自带字幕识别，画幅比例异常时会提供裁剪选项，减少黑边对观感的干扰。</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=900&q=70" alt="大屏设备播放电影的画面，体现尤尤影视多终端高清播放体验" loading="lazy" width="900" height="675">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Numbers</span>
+        <h2>尤尤影视的运营与服务体系</h2>
+        <p>平台的稳定与内容质量，依赖背后一套持续运转的编辑与技术支持流程。以下是尤尤影视当前对外公布的几项运营数据与服务指标。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">编</div>
+          <h3>编辑团队规模 46 人</h3>
+          <p>其中 28 人负责片源整理与条目校对，12 人负责专题策划与片单编排，6 人负责内容分级与合规复核。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">速</div>
+          <h3>首帧平均加载 1.2 秒</h3>
+          <p>依托多节点分发与预加载策略，尤尤影视在多数网络环境下可将首帧加载控制在 1.2 秒左右，选集切换更低。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">应</div>
+          <h3>客服响应 15 分钟内</h3>
+          <p>账号、播放异常与内容纠错三类问题分别设有处理通道，工作时间内的首次响应平均在 15 分钟以内。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">新</div>
+          <h3>每周上新约 60 部</h3>
+          <p>平台每周固定两次集中更新，新增剧集、电影与纪录片条目，并在专题页给出当周更新清单。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">端</div>
+          <h3>覆盖 5 类终端</h3>
+          <p>网页端、手机端、平板端、智能电视端与投屏场景均已适配，账号数据在这些终端之间保持一致。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">评</div>
+          <h3>月度体验调研</h3>
+          <p>每月回收用户问卷并整理成改进清单，播放器交互与片单筛选是近两个季度被提及最多的方向。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>尤尤影视使用指南：四步开始观看</h2>
+        <p>无论是第一次使用还是换了新设备，在尤尤影视完成一次完整观看只需要四个步骤，全程不需要额外的插件或扩展。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>选择合适入口</h3>
+          <p>在浏览器打开尤尤影视首页，或通过移动端书签进入。首页顶部导航按平台亮点、影库片单、观影体验与使用指南划分，任何一个入口都可以直接跳转到对应内容区。</p>
+        </div>
+        <div class="step">
+          <h3>定位想看的片单</h3>
+          <p>通过题材标签筛选，或在搜索框输入片名、题材等关键词。尤尤影视的筛选是即时生效的，结果会同步更新条目数量提示，避免在大量列表中反复翻找。</p>
+        </div>
+        <div class="step">
+          <h3>调整播放设置</h3>
+          <p>进入播放页后，可按网络情况选择画质档位，并在倍速、字幕与音轨菜单中完成个性化设置。所有偏好会被记录下来，下次播放时自动沿用。</p>
+        </div>
+        <div class="step">
+          <h3>收藏并跨端续看</h3>
+          <p>随手为喜欢的条目点一次收藏，片单会出现在个人中心的专属列表里。换设备登录后，播放进度与收藏状态已同步，直接继续即可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于尤尤影视的常见问题</h2>
+        <p>以下问题整理自观众在客服通道与社区中提出频率较高的话题，涉及画质、账号、进度同步与青少年模式等方向。</p>
+      </div>
+      <details class="faq" open>
+        <summary>尤尤影视的画质会自动调整吗？</summary>
+        <p>会的。播放器默认开启自适应画质，会根据当前网络带宽在档位之间平滑切换，切换过程尽量减少画面重置。你也可以在播放器设置中手动锁定某个档位，锁定后不再自动变化。</p>
+      </details>
+      <details class="faq">
+        <summary>更换设备后，之前看到一半的剧集怎么继续？</summary>
+        <p>只要使用同一个账号登录，播放进度会随账号同步。打开对应条目时，播放器会自动定位到上一次停下的时间点，并在剧集列表里标出已观看的集数。</p>
+      </details>
+      <details class="faq">
+        <summary>观看记录和收藏片单有什么不同？</summary>
+        <p>观看记录按时间顺序保留你实际播放过的内容，收藏片单则由你主动标记，用于集中存放想看或想重温的条目。前者侧重连续性，后者侧重筛选与整理。</p>
+      </details>
+      <details class="faq">
+        <summary>如何为家里的孩子设置观看限制？</summary>
+        <p>在设置页开启青少年模式后，可以选择允许访问的频道范围，并对不适合的题材进行屏蔽。开启时需输入独立密码，关闭同样需要验证，避免被随意改动。</p>
+      </details>
+      <details class="faq">
+        <summary>发现条目信息有误，应该反馈到哪里？</summary>
+        <p>每个条目详情页底部都有信息纠错入口，提交时可注明具体字段与正确内容。编辑团队会安排复核，确认后更新条目信息并保留修改记录。</p>
+      </details>
+      <details class="faq">
+        <summary>尤尤影视支持投屏观看吗？</summary>
+        <p>支持。在同一局域网内，网页端与移动端都可以将当前播放画面投送到支持协议的电视设备上，投屏过程中播放器控制仍由源设备掌握。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Community</span>
+        <h2>观众声音与本期看点</h2>
+        <p>尤尤影视的社区里，观众更愿意聊具体的观看感受。下面是本周期整理出的几条公开留言，以及编辑给出的本期看点提示。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>本期编辑看点</h3>
+          <p>《长夜回声》进入中段后线索交汇，第九至十四集是本季信息密度最高的区间；《老渡口来信》第 22 集的家书内容做了长期铺垫，值得回看前后呼应。《山脉的呼吸》第二集使用了更长的固定镜头，建议在大屏上观看。</p>
+          <p>如果时间有限，可以从记录类片单入手，单集时长可控，也便于随时中断。都市题材的两部作品适合在通勤路上分段观看，每集结构相对独立。</p>
+        </article>
+        <div class="comment-box">
+          <h3>留下你的观后感</h3>
+          <form id="commentForm">
+            <textarea id="commentText" placeholder="说说你最近在尤尤影视看的一部作品，以及打动你的细节……" aria-label="观后感内容" required></textarea>
+            <div style="display:flex;gap:.7rem;align-items:center;margin-top:.7rem;flex-wrap:wrap">
+              <button class="inline-btn" type="submit">发布评论</button>
+              <span style="font-size:.84rem;color:#7a7790">发布后将显示在本页留言区</span>
+            </div>
+          </form>
+          <ul class="comment-list" id="commentList">
+            <li><b>林间风：</b>追完《第七号证词》的最大感受是，剧本没有靠信息量的堆叠制造紧张，而是让每个角色都站在合理立场上。</li>
+            <li><b>周叙白：</b>《手艺人的一天》每集只有十几分钟，但看完会记住某个工具的声音，这种细节处理很舒服。</li>
+            <li><b>陈默：</b>尤尤影视的选集逻辑省事，换设备继续看也不用重新找位置，追连载的体验顺畅了不少。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>尤尤影视</h3>
+        <p style="color:rgba(255,255,255,.7);font-size:.9rem">尤尤影视官方网站，提供在线影视播放、剧集片单、观影指南与多端同步等基础服务，围绕日常观看体验持续改进。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">平台亮点</a></li>
+          <li><a href="#library">影库片单</a></li>
+          <li><a href="#experience">观影体验</a></li>
+          <li><a href="#howto">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务入口</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#community">观众声音</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容频道</h3>
+        <ul>
+          <li>悬疑 · 刑侦 · 律政</li>
+          <li>都市 · 职场 · 生活</li>
+          <li>年代 · 家庭 · 人文</li>
+          <li>纪录 · 自然 · 动画</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 尤尤影视 · 保留所有权利</span>
+      <span>在线影视播放平台 · 页面内容为品牌展示用途</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle'),nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'关闭':'菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(nav.classList.contains('open')){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent='菜单';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tId;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tId);
+    tId=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选 + 搜索 */
+  var tagBtns=[].slice.call(document.querySelectorAll('.tag'));
+  var cards=[].slice.call(document.querySelectorAll('.show'));
+  var counter=document.getElementById('counter');
+  var empty=document.getElementById('empty');
+  var currentTag='all',currentQuery='';
+
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){
+      var okTag=(currentTag==='all')||c.dataset.tag.indexOf(currentTag)>-1;
+      var name=(c.dataset.name||'')+' '+c.textContent;
+      var okQuery=(!currentQuery)||name.indexOf(currentQuery)>-1;
+      var show=okTag&&okQuery;
+      c.hidden=!show;
+      if(show)shown++;
+    });
+    counter.textContent='共 '+shown+' 个条目';
+    empty.hidden=shown!==0;
+  }
+  tagBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      tagBtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      currentTag=b.dataset.tag;
+      apply();
+    });
+  });
+  var searchForm=document.getElementById('searchForm'),searchInput=document.getElementById('searchInput');
+  searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    currentQuery=searchInput.value.trim();
+    apply();
+    showToast(currentQuery?'已按“'+currentQuery+'”筛选片单':'已显示全部条目');
+  });
+  searchInput.addEventListener('input',function(){
+    currentQuery=this.value.trim();
+    apply();
+  });
+
+  /* 点赞 / 收藏 */
+  cards.forEach(function(card){
+    var like=card.querySelector('.like'),fav=card.querySelector('.fav');
+    like.addEventListener('click',function(){
+      var num=like.querySelector('b');
+      var n=parseInt(num.textContent,10);
+      var on=like.getAttribute('aria-pressed')==='true';
+      like.setAttribute('aria-pressed',on?'false':'true');
+      num.textContent=on?n-1:n+1;
+      like.classList.toggle('on',!on);
+      showToast(on?'已取消点赞':'感谢点赞，已记录');
+    });
+    fav.addEventListener('click',function(){
+      var on=fav.getAttribute('aria-pressed')==='true';
+      fav.setAttribute('aria-pressed',on?'false':'true');
+      fav.classList.toggle('on',!on);
+      fav.textContent=on?'☆ 收藏':'★ 已收藏';
+      showToast(on?'已取消收藏':'已加入收藏片单');
+    });
+  });
+
+  /* 评论发布 */
+  var cf=document.getElementById('commentForm'),ct=document.getElementById('commentText'),cl=document.getElementById('commentList');
+  cf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=ct.value.trim();
+    if(!v){showToast('请先写点内容吧');return;}
+    var li=document.createElement('li');
+    var b=document.createElement('b');b.textContent='访客：';
+    li.appendChild(b);
+    li.appendChild(document.createTextNode(v.slice(0,200)));
+    cl.insertBefore(li,cl.firstChild);
+    ct.value='';
+    showToast('评论已发布');
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var secs=[].slice.call(document.querySelectorAll('main section[id]'));
+  var links=[].slice.call(document.querySelectorAll('nav.main a'));
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){
+          var active=l.getAttribute('href')==='#'+en.target.id;
+          l.classList.toggle('active',active);
+          if(active)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');
+        });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+
+  apply();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"尤尤影视",
+      "url":"https://www.youyouyingshi.example/",
+      "inLanguage":"zh-CN",
+      "description":"尤尤影视官方网站，提供尤尤影视在线影视播放、高清剧集片单、观影指南与多端同步服务。"
+    },
+    {
+      "@type":"Organization",
+      "name":"尤尤影视",
+      "url":"https://www.youyouyingshi.example/",
+      "description":"尤尤影视是一个面向中文观众的在线影视播放平台，提供剧集片单整理、画质自适应播放与跨端进度同步。",
+      "foundingDate":"2021"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"尤尤影视的画质会自动调整吗？","acceptedAnswer":{"@type":"Answer","text":"会的。播放器默认开启自适应画质，会根据网络带宽在档位之间平滑切换，也可手动锁定画质档位。"}},
+        {"@type":"Question","name":"更换设备后怎么继续观看？","acceptedAnswer":{"@type":"Answer","text":"使用同一账号登录即可，尤尤影视会同步播放进度与收藏片单，打开条目时自动定位到上次停下的位置。"}},
+        {"@type":"Question","name":"如何为家里设置观看限制？","acceptedAnswer":{"@type":"Answer","text":"在设置页开启青少年模式，可限定频道范围并屏蔽不适合的题材，开关均需独立密码验证。"}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
